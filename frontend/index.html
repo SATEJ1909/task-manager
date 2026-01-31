@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Manager</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <h1>Task Manager</h1>
+            <p>Organize your work efficiently</p>
+        </header>
+
+        <main>
+            <section class="task-form-section">
+                <div class="card form-card">
+                    <h2>Add New Task</h2>
+                    <form id="task-form">
+                        <input type="hidden" id="task-mode" value="create"> 
+                        <div class="form-group">
+                            <label for="title">Title</label>
+                            <input type="text" id="title" name="title" placeholder="Enter task title" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="description">Description</label>
+                            <textarea id="description" name="description" placeholder="Enter task description" required></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="status">Status</label>
+                            <select id="status" name="status">
+                                <option value="pending">Pending</option>
+                                <option value="in_progress">In Progress</option>
+                                <option value="completed">Completed</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn btn-primary" id="submit-btn">Add Task</button>
+                        <button type="button" class="btn btn-secondary hidden" id="cancel-btn">Cancel</button>
+                    </form>
+                </div>
+            </section>
+
+            <section class="task-list-section">
+                <h2>Your Tasks</h2>
+                <div id="task-list" class="task-grid">
+                    <!-- Tasks will be injected here -->
+                    <div class="loading-state">Loading tasks...</div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
